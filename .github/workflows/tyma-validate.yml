@@ -1,0 +1,66 @@
+
+name: TYMA Digital Greetings - Validate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TYMA-Digital-Greetings/**"
+      - ".github/workflows/tyma-validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: TYMA-Digital-Greetings
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check server syntax
+        run: node --check server.js
+
+      - name: Start app and test health
+        env:
+          NODE_ENV: test
+          PORT: "3000"
+          SESSION_SECRET: "temporary-github-actions-test-secret"
+          DATA_DIR: /tmp/tyma-actions-data
+        run: |
+          mkdir -p "$DATA_DIR"
+          node server.js > /tmp/tyma-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health; then
+              echo
+              echo "TYMA health check passed."
+              exit 0
+            fi
+
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              cat /tmp/tyma-server.log
+              exit 1
+            fi
+
+            sleep 2
+          done
+
+          cat /tmp/tyma-server.log
+          exit 1
