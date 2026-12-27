@@ -1,20 +1,16 @@
+
 services:
   - type: web
     name: tyma-digital-greetings
     runtime: node
-    plan: starter
+    plan: free
+    rootDir: TYMA-Digital-Greetings
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
-    disk:
-      name: tyma-persistent-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATA_DIR
-        value: /var/data
       - key: SESSION_SECRET
         generateValue: true
       - key: PAYMENT_ACCOUNT
