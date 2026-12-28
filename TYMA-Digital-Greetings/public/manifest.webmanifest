@@ -1,0 +1,16 @@
+{
+  "name": "TYMA Digital Greetings",
+  "short_name": "TYMA Greetings",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf7",
+  "theme_color": "#062c28",
+  "icons": [
+    {
+      "src": "/tyma-logo.jpg",
+      "sizes": "1254x1254",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

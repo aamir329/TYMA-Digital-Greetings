@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062c28">
+<meta name="description" content="Send a beautiful digital greeting from TYMA Children's Camp, Oyo-Ogbomoso Zone. Preview, download, print or share your card.">
+<title>TYMA Digital Greetings · Oyo-Ogbomoso Zone</title>
+<link rel="icon" href="/tyma-logo.jpg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="TYMA home">
+    <span class="seal"><img src="/tyma-logo.jpg" alt="TYMA logo"></span>
+    <span class="brand-text"><strong>TYMA</strong><small>THE YOUNG MUSLIM ASSOCIATION<br>OYO-OGBOMOSHO ZONE</small></span>
+  </a>
+  <nav class="nav" aria-label="Page sections">
+    <a href="#how">How it works</a>
+    <a href="#templates">Templates</a>
+    <a href="#parents">Parents</a>
+    <a href="#announcements">Announcements</a>
+  </nav>
+  <button class="btn btn-gold" type="button" data-open="access">I have a PIN</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">TYMA Children's Camp · <span data-edition>Camp Edition</span></span>
+      <h1>A greeting worth <em>keeping</em></h1>
+      <p>Write a warm message for a friend, a camper or someone who made your camp special. Preview the finished card, then download it, print it or share it with family.</p>
+      <div class="actions">
+        <button class="btn btn-gold btn-large" type="button" data-open="access">I have a PIN <span aria-hidden="true">→</span></button>
+        <a class="btn btn-glass btn-large" href="#parents">Buy a greeting PIN</a>
+      </div>
+      <ul class="hero-points">
+        <li>One-time PIN</li>
+        <li>Download as PNG or JPG</li>
+        <li>Print or share</li>
+      </ul>
+    </div>
+    <div class="hero-card" aria-label="Sample greeting card">
+      <div class="card-svg" id="heroCard"></div>
+    </div>
+  </section>
+
+  <section class="section intro" id="about">
+    <span class="eyebrow dark">Welcome to camp</span>
+    <h2 style="font-size:clamp(30px,4vw,44px);margin:10px 0 16px">Every camper, every memory, every good word</h2>
+    <p class="intro-text">TYMA Oyo-Ogbomoso Zone brings young Muslims together for a week of learning, friendship and growth. A TYMA greeting card lets families and friends celebrate that journey with a message that can be kept, printed and shared.</p>
+    <p class="quote">“Jazakumullahu khairan.”</p>
+  </section>
+
+  <section class="section steps" id="how">
+    <div class="section-head">
+      <span class="eyebrow dark">Simple and joyful</span>
+      <h2>How it works</h2>
+      <p>Three easy steps from payment to a finished card.</p>
+    </div>
+    <div class="step-grid">
+      <article class="step"><b>01</b><h3>Get your PIN</h3><p>Buy a greeting PIN below. After TYMA verifies your transfer, staff give you a one-time six-digit PIN.</p></article>
+      <article class="step"><b>02</b><h3>Write your message</h3><p>Enter your PIN and names, choose a template or write your own message, and check the live preview.</p></article>
+      <article class="step"><b>03</b><h3>Keep and share</h3><p>Download a high-quality PNG or JPG, print it, or share it straight from your phone.</p></article>
+    </div>
+  </section>
+
+  <section class="section categories" id="templates">
+    <div class="section-head">
+      <span class="eyebrow dark">Greeting templates</span>
+      <h2>Choose an occasion</h2>
+      <p>Every template is a starting point. Edit the message to make it personal.</p>
+    </div>
+    <div class="chips" id="categoryChips" role="group" aria-label="Filter templates by occasion"></div>
+    <div class="template-grid" id="templateGrid"><p class="empty">Loading templates…</p></div>
+  </section>
+
+  <section class="section parent-section" id="parents">
+    <div>
+      <span class="eyebrow dark">For parents and guardians</span>
+      <h2>Buy a greeting PIN</h2>
+      <p>Support camp by making a transfer to the official TYMA account, then submit your receipt and the camper's details.</p>
+      <ol class="instructions">
+        <li>Transfer the package amount to the account below.</li>
+        <li>Upload a clear photo or PDF of the receipt.</li>
+        <li>TYMA staff verify the transfer in OPay before issuing a PIN.</li>
+        <li>Your one-time PIN is given to you directly, or TYMA calls you for the Call package.</li>
+      </ol>
+      <div class="account">
+        <small>OPAY · ACCOUNT NUMBER</small>
+        <strong id="accountNo">8101170812</strong>
+        <span id="accountName">Saheed Mus'ab</span>
+        <div><button class="btn btn-gold btn-small" type="button" id="copyAccountBtn">Copy account number</button></div>
+        <p class="amount">Text greeting ₦<span data-text-price>50</span> · Call greeting ₦<span data-call-price>100</span></p>
+      </div>
+    </div>
+    <form id="receiptForm" class="form-card" novalidate>
+      <h3>Submit your payment</h3>
+      <label>Camper's full name<input name="camperName" required autocomplete="off"></label>
+      <label>Parent or guardian name<input name="parentName" required autocomplete="name"></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <label>Greeting package
+        <select name="serviceType" required>
+          <option value="TEXT">Text greeting — ₦50</option>
+          <option value="CALL">Call greeting — ₦100</option>
+        </select>
+      </label>
+      <label>Receipt (JPG, PNG, WEBP or PDF, up to 5 MB)
+        <input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+      </label>
+      <label>Payment note <span class="hint">(optional)</span>
+        <textarea name="note" rows="2"></textarea>
+      </label>
+      <button class="btn btn-green" type="submit">Submit payment for PIN approval</button>
+      <p class="status" id="receiptStatus" role="status" aria-live="polite"></p>
+      <small>Uploading a receipt does not issue a PIN. TYMA staff must verify the transfer first. For the Call package, TYMA staff will call the phone number you provide.</small>
+    </form>
+  </section>
+
+  <section class="section" id="announcements">
+    <div class="section-head">
+      <span class="eyebrow dark">Camp news</span>
+      <h2>Announcements</h2>
+    </div>
+    <div class="announce-list" id="publicAnnouncements"><p class="empty">Loading announcements…</p></div>
+  </section>
+
+  <section class="section help">
+    <span class="eyebrow dark">Need a hand?</span>
+    <h2>Contact TYMA</h2>
+    <p>Get help with your PIN, your receipt or your card.</p>
+    <div class="support-links" id="support"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="brand">
+    <span class="seal"><img src="/tyma-logo.jpg" alt="TYMA logo"></span>
+    <span class="brand-text"><strong>TYMA</strong><small>THE YOUNG MUSLIM ASSOCIATION<br>OYO-OGBOMOSHO ZONE</small></span>
+  </div>
+  <p>Growing in faith, friendship and knowledge · © TYMA Oyo-Ogbomoso Zone</p>
+  <a class="admin-link" href="/admin.html">Administrator sign-in</a>
+</footer>
+
+<!-- Enter PIN -->
+<div class="modal" id="access" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="modal-box">
+    <button class="x" type="button" data-close="access" aria-label="Close">×</button>
+    <span class="eyebrow dark">Your camp moment starts here</span>
+    <h2 id="accessTitle">Enter your PIN</h2>
+    <form id="pinForm" class="form-card" novalidate>
+      <label>Six-digit PIN
+        <input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••" autocomplete="one-time-code">
+      </label>
+      <label>Your full name
+        <input name="name" required placeholder="The name used at registration" autocomplete="name">
+      </label>
+      <button class="btn btn-green" type="submit">Unlock my greeting →</button>
+      <p class="status" id="pinStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Greeting composer with live preview -->
+<div class="modal" id="composer" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+  <div class="modal-box wide">
+    <button class="x" type="button" data-close="composer" aria-label="Close">×</button>
+    <span class="eyebrow dark">Make someone smile</span>
+    <h2 id="composerTitle">Create your greeting</h2>
+    <div class="modal-grid">
+      <form id="greetingForm" class="form-card" novalidate>
+        <label>Your name (sender)<input name="sender" required maxlength="80"></label>
+        <label>Greeting for (recipient)<input name="recipient" required maxlength="80" placeholder="Name of the person receiving the card"></label>
+        <label>Occasion
+          <select id="categoryPicker"><option value="">All occasions</option></select>
+        </label>
+        <label>Template
+          <select id="templatePicker"><option value="">Write my own message</option></select>
+        </label>
+        <label>Your message
+          <textarea name="message" rows="5" maxlength="600" required placeholder="Write something kind…"></textarea>
+          <span class="hint"><span id="charCount">0</span>/600 characters. Use {recipient} or {sender} in a template and the names fill in automatically.</span>
+        </label>
+        <button class="btn btn-green" type="submit" id="makeCardBtn">Create my card ✨</button>
+        <p class="status" id="greetingStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="preview-pane">
+        <div class="card-svg" id="composerPreview"></div>
+        <p class="preview-caption">Live preview. Your card is saved when you press “Create my card”.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Finished card: preview, download, print, share -->
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div class="modal-box wide card-stage" id="cardStage">
+    <button class="x no-print" type="button" data-close="cardModal" aria-label="Close">×</button>
+    <h2 id="cardTitle" class="no-print" style="color:#fff6dc">Your greeting card is ready</h2>
+    <div class="card-svg" id="cardHost"></div>
+    <div class="card-actions no-print">
+      <button class="btn btn-gold" type="button" data-card-action="png">Download PNG</button>
+      <button class="btn btn-gold" type="button" data-card-action="jpg">Download JPG</button>
+      <button class="btn btn-outline" type="button" data-card-action="print">Print</button>
+      <button class="btn btn-outline" type="button" data-card-action="share">Share</button>
+      <button class="btn btn-outline" type="button" data-card-action="fullscreen">Full screen</button>
+    </div>
+    <p class="status no-print" id="cardStatus" role="status" aria-live="polite" style="color:#f7dc96;text-align:center;margin-top:12px"></p>
+    <p class="muted-note no-print" style="color:#cfe6dd">Keep this card. Its verification reference is printed on the card.
+      <button class="btn btn-glass btn-small" type="button" data-card-action="another" style="margin-left:8px">Create another</button></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/card.js"></script>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
